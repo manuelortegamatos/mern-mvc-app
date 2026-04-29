@@ -1,0 +1,43 @@
+/* Container styling*/
+.sessions-container{
+    max-width: 600px;
+    margin: 20 px auto;
+    font-family: sans-serif;
+}
+
+/* List resets*/
+
+.sessions-list {
+    list-style: none;
+    padding: 0;
+}
+
+/* Individual sesson card */
+.session-item{
+    border: 1px solid #ddd;
+    padding:15px;
+    margin-bottom: 10 px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+}
+
+/* Metada (IP and Date) */
+.session-metadata{
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 4px;
+}
+
+/* Status Indicators */
+.status-active{
+    color: green;
+    font-weight: 500;
+}
+
+.status-expired{
+    color: red;
+    font-weight: 500;
+}

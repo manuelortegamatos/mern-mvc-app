@@ -3,13 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-
-    "start": "craco start",
-    "build": "craco build",
-    "test": "craco test",
-    "eject": "react-scripts eject"
-
-  },
+    "dev": "vite --open --logLevel warn",
+    "build": "vite build",
+    "preview": "vite preview"
+},
   "browserslist": {
     "production": [
       ">0.2%",
@@ -23,11 +20,14 @@
     ]
   },
   "dependencies": {
-    "@craco/craco": "^7.1.0",
     "axios": "^1.12.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^7.9.4",
-    "react-scripts": "^5.0.1"
+    "react-phone-input-2": "^2.15.1",
+    "react-router-dom": "^7.9.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "vite": "^8.0.0"
   }
 }

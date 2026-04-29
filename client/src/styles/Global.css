@@ -1,0 +1,339 @@
+/* variables y reset*/
+
+:root {
+    --primary-color: #007bff;
+    --error-color: #dc3545;
+    --success-color: #28a745;
+    --gray-light: #f8f9fa;
+    --gray-medium: #ccc;
+    --gray-dark: #666;
+
+}
+
+/* Alertars */
+.alert.alert-danger, .alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    border: 1px solid #f5c6cb;
+    font-size: 0.9rem;
+
+}
+
+.alert {
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    text-align: center; 
+}
+
+.alert-error{
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ef9a9a;
+}
+
+.alert-success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #333;
+    font-size: 17px;
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* clase para ocultar el boton del ojo cuando el campo esta vacio*/
+
+.password-toggle-btn--hidden {
+    opacity: 0;
+    pointer-events: none;
+    cursor: default;
+}
+
+
+/*boton del ojo*/
+.password-toggle-btn {
+    position: absolute;
+    right: 12px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.2s ease-in-out;
+    height: 100%;
+    width: 30px;
+
+}
+
+.password-toggle-btn--hidden img {
+    opacity: 0;
+}
+
+.password-toggle-btn:hover {
+   /* opacity: 0.7;*/
+   transform: scale(1.1);
+
+}
+
+.password-toggle-btn img {
+    width: 22px;
+    height: 22px;
+    opacity: 0.6;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+}
+
+/* Elimina el ojo en Microsoft Edge */
+input::-ms-reveal,
+input::-ms-clear,
+input::-webkit-contacts-auto-fill-button,
+input::-webkit-creadentials-auto-fill-button {
+    display: none !important;
+    visibility: hidden;
+    pointer-events: none;
+
+}
+
+/* asegura que el campo de texto no serve espacio para el icono oculto*/
+
+input[type="password"] {
+    -webkit-appearance: none;
+    appearance: none;
+}
+.form-control.is-invalid,
+.is-invalid.phone-input {
+  border-color: var(--error-color);
+  padding-right: calc(1.5em + 0.75rem);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right calc(0.375em + 0.1875rem) center;
+  background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+
+}
+
+.form-control, .phone-input {
+    height: 46px;
+    padding:12px;
+}
+
+.error {
+  color: #ff4d4d;
+  font-size: 0.75rem;
+  margin-top: 4px;
+  display: block;
+  animation: shake 0.2s ease-in-out;/*animacion de entrada*/
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.input-unit {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* Agrupa Ciudad, Estado y ZIP en una sola fila*/
+.address-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr; /* Ciudad mas grande el resto pequeños*/
+    gap: 10px;
+    margin-top: 10px;
+    align-items: start;
+
+}
+
+/*Para dispositivos moviles, que vuelvan a ser una columna*/
+
+@media(max-width: 600px){
+    .address-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-container {
+        width: 95%;
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    .phone-input{
+        height: 44px;
+    }
+}
+
+/*Evita que el texto de la contraseña se sollape con el icono de ojo*/
+
+input#password,
+input#password2 {
+    padding-right: 40px; /* Espacio especifico para los que tienen el ojo*/
+}
+
+input[name="country"]{
+    margin-top: 10px;
+}
+
+.btn-primary{
+    width: 25%;
+    padding: 12px;
+    background-color: #007bff;
+    color:white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-primary:hover:not(:disabled){
+    background-color: #0056b3;
+}
+
+.btn-primary:disabled,
+.btn-disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    opacity:0.7;
+}
+/* Inputs generales */
+.form-group input, .phone-input-container input, .phone-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--gray-medium);
+    border-radius: 4px;
+    box-sizing: border-box; /* Fundamental para que el padding no estire el input*/
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    font-size: 14px;
+    height: 46px;
+}
+
+.form-group input:focus, 
+.phone-input:focus {
+    outline: none;
+    border-color: var(--primary-color); /* Color azul al hacer clic */
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* Contenedor principal */
+
+.form-container {
+    width: 90%; /* en el movil deja un pequeño margen a los lados*/
+    max-width: 450px; /* en la web no crecera mas de esto (aproximadamente la mitad de la pantalla)*/
+    /*margin: 40px auto;  centra el formulario horizontalmente */
+    margin-left: 5%;/* para mantener el formulario a la izquierda*/
+    margin-right: auto;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* sombra suave para darle relieve*/
+}
+
+
+.form-container h1,
+.form-container p{
+   /* text-align: center;*/
+   text-align: left;
+   margin-left: 0;
+}
+
+.phone-input-container {
+width: 100%;
+margin-bottom: 1rem;
+
+}
+
+.phone-input {
+    width: 100% !important;
+    height: 38px;
+    padding-left: 60px;
+
+}
+
+.phone-input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+}
+
+.is-invalid.phone-input{
+    border-color: #dc3545;
+    padding-right: calc(1.4em + 0.75rem);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right calc(0.375em + 0.1875rem) center;
+    background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+}
+
+.phone-input-button{
+    border-right: 1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+}
+
+.react-tel-input .flag-dropdown {
+    border-radius: 4px 0 0 4px;
+    border-right: 1px solid #ccc;
+}
+
+.react-tel-input .selected-flag {
+    border-radius: 4px 0 0 4px;
+}
+
+.react-tel-input .country-list {
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.spinner{
+    border: 3px solid rgba(0,0,0,0.2);
+    border-top: 3px solid #000;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    animation: spin 1s linear infinite;
+    display: inline-block;
+    margin-right: 5px;
+}
+
+@keyframes spin {
+    0% {transform: rotate(0deg);}
+    100% { transform: rotate(360deg);}
+}

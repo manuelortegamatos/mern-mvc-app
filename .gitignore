@@ -13,9 +13,20 @@ server/.env
 client/.env
 
 # -----------------------
+# SSL certificates (mkcert)
+# -----------------------
+*.pem
+*.key
+*.crt
+server/certs/
+client/certs/
+certs/
+
+# -----------------------
 # React build output
 # -----------------------
 client/build/
+dist/
 
 # -----------------------
 # Logs

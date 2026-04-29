@@ -1,59 +1,33 @@
+//server/services/smsService.js
 import {gateways,normalizeCarrier} from '../config/carrierGateways.js';
 import detectCarrier from '../middleware/carrierMiddleware.js';
 import transporter from '../config/emailConfig.js';
-import {setTimeout as delay } from 'timers/promises';
 
+const sendWelcomeSms = async (user) => {
 
-const sendSms = async (phoneNumber, message) => {
+    if(!user.phone){
+        throw new Error("Phone number is required to send SMS.");
+    }
     // Note: If detectCarrier is asynchronous, it must be awaited.
-    const { carrier, source } = await detectCarrier(phoneNumber);
+    const { carrier, source } = await detectCarrier(user.phone);
     const normalized = normalizeCarrier(carrier);
-    const gateway = gateways[normalized];
-    // Remove all non-digit characters from the phone number
-    const smsAddress = `${phoneNumber.replace(/\D/g,"")}${gateway}`;
+    // Fallback to default gateway if carrier is not recognized
+    const gateway = gateways[normalized] || gateways["tmobile"]; 
 
-    console.log(`sending to ${phoneNumber} via ${carrier} (${source}): ${smsAddress}`);
+    // Remove all non-digit characters from the phone number
+    const smsNumber = user.phone.replace(/\D/g, "");
+    const smsAddress = `${smsNumber}${gateway}`;
+    
+    const welcomeMessage = `Hi ${user.firstName || 'Valued Customer'}, Welcome! We're excited to have you with us. Your account has been successfully created. Enjoy the experience! `;
+    console.log(`sending to ${user.phone} via ${carrier} (${source}): ${smsAddress}`);
 
     await transporter.sendMail({
         from: transporter.options.auth.user,
         to: smsAddress,
-        subject: "", // Subject is usually ignored for SMS gateways
-        text: message, // Use the passed message
+        subject: "Registration Successful", // Subject is usually ignored for SMS gateways
+        text: welcomeMessage, // Use the passed message
     });
 
     console.log("SMS sent successfully!");
 };
-
-/**
- * Sends a batch of SMS messages to a list of phone numbers.
- * @param {string[]} phoneNumbers - An array of phone numbers to send to.
- * @param {string} message - The message to send to all numbers.
- */
-const sendBatchSms = async (phoneNumbers, message) => {
-    // Check if phoneNumbers is an array before iterating
-    if (!Array.isArray(phoneNumbers)) {
-        console.error("sendBatchSms requires an array of phone numbers.");
-        return;
-    }
-    
-    for (const phone of phoneNumbers) {
-        try {
-            // Updated call to match the new sendSms signature
-            await sendSms(phone, message); 
-            
-            // Wait to avoid rate limiting from the email service or carrier
-            await delay(1000); 
-            
-        } catch (err) {
-            console.error(`Failed for ${phone}: ${err.message}`);
-        }
-    }
-    console.log("Batch SMS sending complete.");
-};
-
-export {sendSms,sendBatchSms};
-
-
-// Example Usage (assuming you have a list of numbers):
-// const testNumbers = ["1234567890", "9876543210"];
-// sendBatchSms(testNumbers, "Hello! This is a batch test SMS from modular Node.js script.");
+export default sendWelcomeSms;

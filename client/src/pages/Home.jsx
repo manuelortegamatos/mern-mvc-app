@@ -1,8 +1,8 @@
 // src/pages/Home.js
 import React from 'react';
-import HeroSection from '../components/features/HeroSection';
-import ServicesOverview from '../components/features/ServicesOverview';
-import Testimonials from '../components/features/Testimonials';
+import HeroSection from '../components/features/HeroSection.jsx';
+import ServicesOverview from '../components/features/ServicesOverview.jsx';
+import Testimonials from '../components/features/Testimonials.jsx';
 
 const Home = () => {
   return (

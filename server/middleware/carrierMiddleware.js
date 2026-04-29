@@ -1,8 +1,9 @@
 import fetch from "node-fetch";
-import PhoneNumberUtil from "google-libphonenumber";
+import pkg from "google-libphonenumber"; // CommonJS default import
 import dotenv from "dotenv";
 
-const phoneUtil = PhoneNumberUtil.PhoneNumberUtil.getInstance;
+const { PhoneNumberUtil } = pkg;
+const phoneUtil = PhoneNumberUtil.getInstance();
 
 dotenv.config({ path: '../.env' }); 
 

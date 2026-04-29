@@ -1,5 +1,5 @@
 // this file sets up the trasnporter using nodemailer
-
+//server/config/emailConfig.js
 import nodemailer from 'nodemailer';
 import dotenv from 'dotenv';
 

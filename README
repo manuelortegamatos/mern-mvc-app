@@ -73,28 +73,33 @@ client/
 
 // to ensure every tool are correct in the main root dictory
 
-C:\Projects\mern-mvc-app> npm install nodemon react-scripts concurrently
+C:\Projects\mern-mvc-app> npm install nodemon react-scripts concurrently 
 
 C:\Projects\mern-mvc-app> npm install mongoose
 
 C:\Projects\mern-mvc-app> npm install react-router-dom react-dom
-C:\Projects\mern-mvc-app> npm install axios
+C:\Projects\mern-mvc-app> npm install axios 
 npm install react-scripts@latest
 npm install bcryptjs
 npm install jsonwebtoken.
 
 npm install dotenv
 
-//more effiencte server side
-npm install nodemon mongoose bcryptjs jsonwebtoken dotenv node-fetch google-libphonenumber
+//server side
+npm install nodemon mongoose bcryptjs jsonwebtoken dotenv node-fetch google-libphonenumber uuid
+npm install ua-parser-js cors
+npm install cross-env
 
 //client side
 npm install react-router-dom react-dom axios react-scripts@latest
 npm install @craco/craco --save
+npm install --save-dev cross-env
+npm install react-phone-input-2
 
 //root side
 npm install concurrently
 npm run dev
+npm install --save-dev npm-run-all
 
 npm run dev
 mongosh "mongodb+srv://cluster0.2kncbyc.mongodb.net/" --apiVersion 1 --username manuelortegamatos_db_user
@@ -211,3 +216,22 @@ next way for git pushing for now on
 PS C:\Projects\mern-mvc-app> git add .
 PS C:\Projects\mern-mvc-app> git commit -m ""
 PS C:\Projects\mern-mvc-app> git push
+
+//////////////////////////////////////
+COMANDS FOR MKCERTS https GLOBALLY
+
+Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = 
+[System.Net.ServicePointManager]::SecurityProtocol -bor 3072;
+ iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+
+choco install mkcert
+
+mkcert -install
+
+//////////////// THEN RUN THE FOLLOWING SCRIPT WITHIN YOU MERN Projects (root side) eg;C:\Projects\mern-mvc-app
+
+# Crear la carpeta de certificados que planeamos
+mkdir certs
+cd certs
+# Generar los archivos .pem justo ahí
+mkcert localhost 127.0.0.1 ::1

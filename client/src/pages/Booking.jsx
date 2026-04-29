@@ -1,6 +1,6 @@
 // src/pages/Booking.js
 import React from 'react';
-import BookingForm from '../components/features/BookingForm';
+import BookingForm from '../components/features/BookingForm.jsx';
 
 const Booking = () => {
   return (
