@@ -1,0 +1,52 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Launch Server (dev)",
+      "skipFiles": [
+        "<node_internals>/**",
+        "**/node_modules/**"
+      ],
+      "program": "${workspaceFolder}/server/index.js",
+      "cwd": "${workspaceFolder}/server",
+      "envFile": "${workspaceFolder}/server/.env",
+      "console": "integratedTerminal",
+      "outputCapture": "std",
+      "trace": false,
+      "postDebugTask": "Cleanup Dev Environment"
+    },
+
+    {
+      "type": "chrome",
+      "request": "attach",
+      "name": "Attach Chrome for Client",
+      "urlFilter": "*://localhost:5173*",
+      "webRoot": "${workspaceFolder}/client",
+      "port": 9222,
+      "timeout": 10000,
+      "sourceMapPathOverrides": {
+        "webpack:///./~/*": "${workspaceFolder}/client/node_modules/*",
+        "webpack:///./src/*": "${workspaceFolder}/client/src/*",
+        "webpack:///src/*": "${workspaceFolder}/client/src/*",
+        "webpack:///./*": "${workspaceFolder}/client/*",
+        "webpack:///*": "*",
+        "vite://devices/browser/config/*": "${workspaceFolder}/client/*",
+        "/src/*": "${workspaceFolder}/client/src/*"
+      },
+      "preLaunchTask": "Prepare Client Environment"
+    }
+  ],
+
+  "compounds": [
+    {
+      "name": "Dev: Server + Client",
+      "configurations": [
+        "Launch Server (dev)",
+        "Attach Chrome for Client"
+      ],
+      "stopAll": true
+    }
+  ]
+}

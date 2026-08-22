@@ -1,0 +1,115 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+{
+  "label": "Start Client Dev Server",
+  "type": "shell",
+  "command": "powershell",
+  "args": [
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "${workspaceFolder}/.vscode/start-vite.ps1"
+  ],
+  "isBackground": true,
+  "presentation": {
+    "reveal": "always",
+    "panel": "dedicated",
+    "focus": false,
+    "showReuseMessage": false,
+    "clear": false
+  },
+  "problemMatcher": {
+    "owner": "vite",
+    "pattern": {
+      "regexp": "^$"
+    },
+    "background": {
+      "activeOnStart": true,
+      "beginsPattern": "^\\s*VITE",
+      "endsPattern": "^\\s*VITE.*ready in.*$"
+    }
+  }
+},
+    {
+      "label": "Launch Chrome via PowerShell",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/.vscode/launch-chrome.ps1"
+      ],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "new",
+        "showReuseMessage": false,
+        "clear": false,
+        "close": true
+      },
+      "problemMatcher": []
+    },
+
+    {
+      "label": "Prepare Client Environment",
+      "dependsOn": [
+        "Start Client Dev Server",
+        "Launch Chrome via PowerShell"
+      ],
+      "dependsOrder": "sequence"
+    },
+
+    {
+      "label": "Kill Vite Dev Server",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/.vscode/kill-vite.ps1"
+      ],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared",
+        "close": true
+      },
+      "problemMatcher": []
+    },
+
+    {
+      "label": "Kill Debug Chrome",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/.vscode/kill-debug-chrome.ps1"
+      ],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared",
+        "close": true
+      },
+      "problemMatcher": []
+    },
+
+    {
+      "label": "Cleanup Dev Environment",
+      "dependsOn": [
+        "Kill Vite Dev Server",
+        "Kill Debug Chrome"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    }
+  ]
+}
