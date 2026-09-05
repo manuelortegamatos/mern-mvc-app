@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "vite --open --logLevel warn",
+    "dev": "vite --host localhost --logLevel info",
     "build": "vite build",
     "preview": "vite preview"
 },

@@ -2,13 +2,13 @@
 import axios from 'axios';
 import { getToken, clearToken,setToken} from '../store/authStore.js';
 
-const API_URL=import.meta.env.VITE_API_URL;
+//const API_URL=import.meta.env.VITE_API_URL;
 // Shared lock
 let refreshPromise = null;
 
 const refreshAccessTokenRequest = async () => {
     const response = await axios.post(
-        `${API_URL}/api/refresh`, 
+        '/api/refresh', 
         {},
         {withCredentials: true }
     );          
@@ -19,7 +19,7 @@ const refreshAccessTokenRequest = async () => {
 
 // This instance is for requests that need a token
 const privateAxios = axios.create({
-    baseURL: API_URL,
+    baseURL: '',
     withCredentials: true, // Crucial for sending the Refresh token cookie
 });
 

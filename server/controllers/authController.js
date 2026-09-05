@@ -31,9 +31,8 @@ function normalizeIp(rawIp) {
 
 export const login = async (req, res) => {
 
-    console.log(req.body);
+    //console.log(req.body);
     const { email, password } = req.body; // extract email and password from request body
-    console.log("SET COOKIE HEADER:", res.getHeaders());
 
     try{
         // Find user by email
@@ -44,7 +43,7 @@ export const login = async (req, res) => {
         // Check if password matches
         console.log("EMAIL:", email);
         console.log("USER FOUND:", user);
-        console.log(req.body);
+        //console.log(req.body);
         const isMatch = await user.matchPassword(password);
         console.log("MATCH:", isMatch);
         if (!isMatch) return res.status(401).json({ status: 'error', message: 'Invalid credentials' });
@@ -70,11 +69,11 @@ export const login = async (req, res) => {
 
         //save refresh token as ttponly cookie
         //setRefreshTokenCookie(res, {userId: user._id, sessionId: session._id});
-        setRefreshTokenCookie(res, refreshToken); // Pass the actual token string
-
+        setRefreshTokenCookie(req,res, refreshToken); // Pass the actual token string
+        
         session.refreshToken = refreshToken;
         await session.save();
-
+        console.log("SET COOKIE HEADER:", res.getHeaders());
         // Send tokens to client
         res.status(200).json({
             status: 'success',
@@ -121,7 +120,7 @@ export const logout = async (req, res) => {
         //session.valid = false;
         //await session.save();
         
-        clearRefreshTokenCookie(res);
+        clearRefreshTokenCookie(req,res);
 
         return res.status(200).json({ status: 'success', message: 'Logged out successfully' });
     } catch (error) {
@@ -156,17 +155,10 @@ export const refreshAccessToken = async (req, res) => {
         const decoded = verifyRefreshToken(refreshToken);
         //3. Find the session in DB
         const session = await Session.findById(decoded.sessionId).select('+refreshToken'); // we need the hashed token for comparison
-        console.log("---- REFRESH DEBUG ----");
-        console.log("Cookie:", req.cookies);
-        console.log("Token:", refreshToken);
-        console.log("Decoded:", decoded);
-        console.log("Session:", session);
-        console.log("Stored hash:", session?.refreshToken);
-        console.log("Provided token matches stored hash:", session ? await session.compareToken(refreshToken) : "No session");
-        console.log("-----------------------");
+
         if (!session || !session.valid ) {
             console.warn("Invalid session during refresh attempt:", decoded.sessionId);
-            clearRefreshTokenCookie(res); // Clear cookie on invalid session
+            clearRefreshTokenCookie(req,res); // Clear cookie on invalid session
             return res.status(401).json({ status: 'error', message: 'Invalid session' });
         }
 
@@ -191,7 +183,7 @@ export const refreshAccessToken = async (req, res) => {
         await session.save();
 
         //7. Set the new cookie and send response
-        setRefreshTokenCookie(res, newRefreshToken); // Pass the actual token string
+        setRefreshTokenCookie(req,res, newRefreshToken); // Pass the actual token string
 
         return res.status(200).json({ accessToken: newAccessToken });
 

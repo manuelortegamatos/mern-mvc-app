@@ -193,6 +193,30 @@ git push
 
 Git will remember the connection you established in step 2, and git push will automatically know where to send your updates.
 
+//new branch
+ git checkout -b dev
+
+// merge to main 
+git checkout main
+git merge dev
+git push origin main
+
+// create branch
+git branch dev
+
+//switch
+git switch dev
+
+// create plus switch
+git switch -c dev
+
+//creating, switching and updating branch the whole process, e.g !!
+git switch -c feature/dashboard
+git add .
+git commit -m "add dashboard UI"
+git switch dev
+git merge feature/dashboard
+
 
 Action	Command to Use
 Check the existing URL	git remote -v
@@ -235,3 +259,84 @@ mkdir certs
 cd certs
 # Generar los archivos .pem justo ahí
 mkcert localhost 127.0.0.1 ::1
+
+## VS Code F5 Debugging and Development Environment Lifecycle
+
+                              F5
+                               │
+                               ▼
+                    Dev: Server + Client
+                     /                    \
+                    /                      \
+                   ▼                        ▼
+         Launch Server (dev)       Attach Chrome for Client
+                   │                        │
+                   │                        │ preLaunchTask
+                   │                        ▼
+                   │              Prepare Client Environment
+                   │                        │
+                   │                  dependsOrder:
+                   │                   "sequence"
+                   │                        │
+                   │                        ▼
+                   │              Start Client Dev Server
+                   │                        │
+                   │                        ▼
+                   │                 npm run dev
+                   │                        │
+                   │                        ▼
+                   │                     Vite
+                   │                        │
+                   │                  VITE ready
+                   │                        │
+                   │                        ▼
+                   │             Launch Chrome via PowerShell
+                   │                        │
+                   │                        ▼
+                   │             Chrome port 9222 ready
+                   │                        │
+                   │                        ▼
+                   │             Attach Chrome succeeds
+                   │                        │
+                   └──────────── Both debug sessions active ───────────┘
+
+
+                           Shift + F5
+                                │
+                                ▼
+                       Compound is stopped
+                                │
+                          stopAll: true
+                                │
+                   ┌────────────┴────────────┐
+                   ▼                         ▼
+          Launch Server stops         Chrome attach stops
+                   │
+                   ▼
+            Port 5000 closes
+                   │
+                   │ postDebugTask
+                   ▼
+           Cleanup Dev Environment
+                   │
+            dependsOrder: "parallel"
+                   │
+             ┌─────┴─────┐
+             ▼           ▼
+        Kill Vite    Kill Debug Chrome
+             │           │
+             ▼           ▼
+        Port 5173    Port 9222
+         closed       closed
+
+ ////////////////////////////////////////////////////////////        
+
+         Shift + F5
+    ↓
+stopAll stops both debug configurations
+    ↓
+Launch Server (dev) stops
+    ↓
+Its postDebugTask runs
+    ↓
+Cleanup Dev Environment

@@ -46,23 +46,23 @@ export const verifyAccessToken = (token) => {
         throw new Error("Invalid access token");
     }
 };
-export const setRefreshTokenCookie = (res, token) => {
+export const setRefreshTokenCookie = (req, res, token) => {
 
     //const token = signRefreshToken(payload);
     res.cookie('refreshToken', token, {
         httpOnly: true, 
-        secure: true, // Set to true in production with HTTPS
-        sameSite: 'none',
+        secure: req.secure || req.headers['x-forwarded-proto'] === 'https', // Set to true in production with HTTPS
+        sameSite: req.secure? 'none' : 'lax', // Set to 'none' if secure, otherwise 'lax'   
         path: '/', // Only send this cookie to the refresh endpoint
         maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
     });
 };
 
-export const clearRefreshTokenCookie = (res) => {
+export const clearRefreshTokenCookie = (req, res) => {
     res.clearCookie('refreshToken', {
         httpOnly: true,
-        secure: true, // Set to true in production with HTTPS
-        sameSite: 'none',   
+        secure: req.secure || req.headers['x-forwarded-proto'] === 'https', // Set to true in production with HTTPS
+        sameSite: req.secure? 'none' : 'lax', // Set to 'none' if secure, otherwise 'lax'
         path: '/' // Ensure this matches the path used when setting the cookie
     });
 }

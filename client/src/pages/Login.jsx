@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import '../styles/Global.css';
 import eyeOpen from '../assets/icons/eye-open.svg';
 import eyeClosed from '../assets/icons/eye-closed.svg';
-import { useAuth } from '../hooks/useAuth.js'
+import { useAuth } from '../hooks/useAuth.js';
 
 function Login() {
 

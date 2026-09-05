@@ -4,6 +4,9 @@
     "ignore": [
         "../client",
         "../client/build",
-        "node_modules"
+        "node_modules",
+        "../.vscode/chrome/*",
+        ".git",
+        "*.log"
     ]
 }

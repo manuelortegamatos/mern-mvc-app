@@ -9,6 +9,7 @@ client/node_modules/
 # Env files (variables sensibles)
 # -----------------------
 *.env
+*.env.*
 server/.env
 client/.env
 
@@ -26,6 +27,7 @@ certs/
 # React build output
 # -----------------------
 client/build/
+client/dist/
 dist/
 
 # -----------------------
@@ -45,7 +47,6 @@ Thumbs.db
 # -----------------------
 # IDE/editor folders
 # -----------------------
-.vscode/
 .idea/
 *.suo
 *.ntvs*
@@ -55,9 +56,29 @@ Thumbs.db
 # -----------------------
 # Misc
 # -----------------------
-dist/
 *.tgz
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+
+# -----------------------
+# VS Code project configuration
+# -----------------------
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/start-vite.ps1
+!.vscode/kill-vite.ps1
+!.vscode/launch-chrome.ps1
+!.vscode/kill-debug-chrome.ps1
+
+# --- Configuración de VS Code y Debugging ---
+# Ignora la carpeta donde guardamos la sesión de Google
+.vscode/chrome-dev-profile/
+.vscode/chrome/
+
+# Si deseas ignorar configuraciones personales de VS Code pero PERMITIR launch y tasks:
+# .vscode/*
+# !.vscode/launch.json
+# !.vscode/tasks.json
